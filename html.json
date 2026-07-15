@@ -1,0 +1,31 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "HTML Injection Test",
+    "version": "1.0.0",
+    "description": "Normal text here. <h1 style=\"color:red\">INJECTED HTML - HELLO</h1> <b>bold-test</b> <i>italic-test</i> <u>underline-test</u> <hr> <mark>highlight-test</mark>"
+  },
+  "paths": {
+    "/test": {
+      "get": {
+        "summary": "Test endpoint",
+        "description": "<h2>Injected in operation description</h2><p>paragraph-test</p>",
+        "responses": {
+          "200": {
+            "description": "<h3>Injected in response description</h3><ul><li>list-item-1</li><li>list-item-2</li></ul>"
+          }
+        },
+        "parameters": [
+          {
+            "name": "test_param",
+            "in": "query",
+            "description": "<strong>Injected in param description</strong>",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
